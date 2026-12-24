@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25대 운영계획 영상</title>
+<meta name="claude:search" content="A motion graphics video player for a Korean alumni association's 2027 operating plan, made for an executive meeting. It plays a 90-second landscape cut and a 30-second vertical cut with play, pause and a scrubber, showing animated typography, a waffle chart of members among alumni, a year timeline, goal bars and the decisions requested. Newspaper-like paper ground with black serif type and one blue accent. Other names: explainer video, motion storyboard, animatic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8e5de,#101010);--ink:light-dark(#151515,#ece8e0);--mute:light-dark(#5b5953,#a9a49a);--line:light-dark(#c9c5bb,#3a3936);--blue:light-dark(#0b3a8c,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,4vw) 40px}
+h1{font:900 clamp(28px,4vw,40px)/1.15 "Noto Serif KR",serif;margin:0 0 6px}
+.lede{margin:0 0 16px;color:var(--mute);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+button{font:700 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#play{min-width:96px}
+#scrub{flex:1 1 220px;accent-color:var(--blue);height:44px}
+#time{font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.view{position:relative;overflow:hidden;background:#000;margin:0 auto}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;background:#f4f2ed;color:#151515;overflow:hidden;font-family:"Noto Sans KR",sans-serif}
+#H{width:1920px;height:1080px}#V{width:1080px;height:1920px}
+.stage[hidden]{display:none}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden}
+.dark{background:#151515;color:#f4f2ed}
+.ab{position:absolute}
+.sf{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:-.02em;line-height:1.12}
+.k{font-size:28px;font-weight:700;color:#0b3a8c}
+.dark .k{color:#8fb0ff}
+.m{color:#6b6860}.dark .m{color:#bdb8ad}
+.b{color:#0b3a8c}.dark .b{color:#8fb0ff}
+.rule{height:4px;background:#151515}
+.foot{left:140px;bottom:48px;font-size:22px;color:#8a867d}
+.tag{right:40px;top:36px;font:700 20px "Noto Sans KR",sans-serif;padding:8px 14px;border:2px dashed currentColor;color:#c0392b}
+.waffle{display:grid;grid-template-columns:repeat(20,var(--c));gap:var(--g)}
+.waffle i{width:var(--c);height:var(--c);background:#dcd8ce;display:block;opacity:0}
+.card{position:absolute;background:#fff;border:2px solid #151515;padding:26px 28px}
+.card b{display:block;font:900 34px/1.2 "Noto Serif KR",serif;margin-bottom:10px}
+.card span{font-size:24px;color:#4d4a44;line-height:1.4}
+.ev{position:absolute;font-size:28px;font-weight:700;white-space:nowrap}
+.ev.r{transform-origin:right}
+.dot{position:absolute;width:20px;height:20px;border-radius:50%;margin:-10px 0 0 -10px}
+.stem{position:absolute;width:2px;background:#b9b4a9}
+.track{position:absolute;height:56px;background:#e4e0d7}
+.fill{position:absolute;height:56px;background:#0b3a8c}
+.note{margin-top:14px;font-size:14px;color:var(--mute)}
+.scenes{display:flex;gap:4px 16px;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.scenes button{min-height:36px;padding:0 10px;font-size:14px;border-width:1px}
+body.render{background:#000}
+body.render .wrap>*:not(.view){display:none}
+body.render .wrap{padding:0;max-width:none}
+body.render .view{position:fixed;left:0;top:0;margin:0}
+body.render .tag{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>25대 운영계획 영상 미리보기</h1>
+<p class="lede">임원회의용 90초 가로판과 단톡방 사전 공유용 30초 세로판입니다. 빨간 점선 표시가 있는 장면은 AI 영상 컷이 들어갈 자리로, Canva에서 교체합니다.</p>
+<div class="bar">
+  <button id="fh" aria-pressed="true">가로 90초</button>
+  <button id="fv" aria-pressed="false">세로 30초</button>
+</div>
+<div class="view" id="view">
+<div class="stage" id="H">
+
+  <div class="sc dark" data-s="0" data-e="6">
+    <div class="ab" data-o="0.2,2.6" style="inset:0;background:radial-gradient(60% 55% at 50% 38%,#4a4436 0%,#26231d 45%,#151515 80%)"></div>
+    <div class="ab" data-o="0.8,2.8" style="left:560px;top:150px;width:800px;height:12px;background:#e9dcbc;filter:blur(18px);opacity:0"></div>
+    <div class="ab k" data-a="0.8" style="left:140px;top:560px">아주대학교 경영대학원 석사동문회</div>
+    <div class="ab sf" data-a="1.3" style="left:140px;top:620px;font-size:150px">2027년,</div>
+    <div class="ab sf b" data-a="1.9" style="left:140px;top:790px;font-size:150px">개원 40주년</div>
+    <div class="ab" data-w="2.6,3.8,640" style="left:144px;top:540px;height:4px;background:#8fb0ff;width:0"></div>
+    <div class="ab tag">AI 컷 1 자리 · 저녁, 불이 켜지는 강당</div>
+  </div>
+
+  <div class="sc" data-s="6" data-e="16">
+    <div class="ab k" data-a="0.2" style="left:140px;top:120px">왜 바꾸는가</div>
+    <div class="ab m" data-a="0.3" style="left:140px;top:200px;font-size:40px">경영대학원 동문</div>
+    <div class="ab sf" data-a="0.4" style="left:140px;top:250px;font-size:150px">8,000명</div>
+    <div class="ab m" data-a="3.0" style="left:140px;top:480px;font-size:40px">그중 연회비를 내는 회원</div>
+    <div class="ab sf b" data-a="3.2" data-n="3.3,4.6,210" data-pre="약 " data-suf="명" style="left:140px;top:530px;font-size:150px">약 210명</div>
+    <div class="ab sf" data-a="4.6" style="left:140px;top:720px;font-size:60px">2.6%</div>
+    <div class="ab sf" data-a="6.2" style="left:140px;top:840px;font-size:54px;width:860px;line-height:1.35">문제는 홍보가 아니라,<br>회비를 낼 이유입니다.</div>
+    <div class="ab waffle" data-t="0.4,3.3" style="--c:34px;--g:5px;left:1005px;top:150px"></div>
+    <div class="ab m" data-a="1.5" style="left:1005px;top:950px;font-size:24px">한 칸 = 동문 20명</div>
+    <div class="ab foot">제25대 석사동문회 · 2027 운영계획(안)</div>
+  </div>
+
+  <div class="sc" data-s="16" data-e="26">
+    <div class="ab k" data-a="0.2" style="left:140px;top:120px">25대의 기획 방향</div>
+    <div class="ab sf" data-a="0.5" data-fade="1.6,2.3,0.3" style="left:140px;top:210px;font-size:140px">모이는 곳</div>
+    <div class="ab" data-w="1.6,2.3,690" style="left:130px;top:300px;height:12px;background:#151515;width:0"></div>
+    <div class="ab sf b" data-a="2.6" style="left:140px;top:400px;font-size:140px">서로에게 기회를 주는 곳</div>
+    <div class="ab rule" data-w="4.6,5.4,1640" style="left:140px;top:690px;width:0"></div>
+    <div class="ab m" data-a="5.0" style="left:140px;top:730px;font-size:32px;font-weight:700">연말 평가 기준</div>
+    <div class="ab sf" data-a="5.4" data-fade="6.4,7.0,0.35" style="left:140px;top:800px;font-size:84px">참석 인원</div>
+    <div class="ab" data-w="6.4,7.0,420" style="left:130px;top:858px;height:8px;background:#151515;width:0"></div>
+    <div class="ab sf b" data-a="7.2" style="left:720px;top:800px;font-size:84px">소개·성사 건수</div>
+    <div class="ab foot">제25대 석사동문회 · 2027 운영계획(안)</div>
+  </div>
+
+  <div class="sc" data-s="26" data-e="38">
+    <div class="ab sf" data-a="0.2" style="left:140px;top:110px;font-size:72px">세 가지 운영 원칙</div>
+    <div id="rules"></div>
+    <div class="ab foot">제25대 석사동문회 · 2027 운영계획(안)</div>
+  </div>
+
+  <div class="sc" data-s="38" data-e="44">
+    <div class="ab" style="left:120px;top:250px;width:220px;height:220px;border-radius:50%;border:4px solid #151515"></div>
+    <div class="ab" style="left:1580px;top:250px;width:220px;height:220px;border-radius:50%;border:4px solid #151515"></div>
+    <div class="ab sf" style="left:90px;top:500px;width:280px;text-align:center;font-size:34px">찾는 동문</div>
+    <div class="ab sf" style="left:1550px;top:500px;width:280px;text-align:center;font-size:34px">줄 수 있는 동문</div>
+    <div class="card" id="aocard" style="left:300px;top:170px;width:620px;height:380px">
+      <span style="font-weight:700;color:#0b3a8c">Ask &amp; Offer 카드</span>
+      <b style="margin-top:34px">찾는 것 하나</b><div style="height:2px;background:#151515;margin:0 0 40px"></div>
+      <b>줄 수 있는 것 하나</b><div style="height:2px;background:#151515"></div>
+    </div>
+    <div class="ab sf" data-a="1.0" style="left:140px;top:700px;font-size:76px">찾는 것 하나, 줄 수 있는 것 하나</div>
+    <div class="ab m" data-a="2.0" style="left:140px;top:820px;font-size:38px">운영진이 그 자리에서 1:1로 연결합니다</div>
+    <div class="ab tag">AI 컷 2 자리 · 카드를 건네는 두 손</div>
+  </div>
+
+  <div class="sc" data-s="44" data-e="56">
+    <div class="ab sf" data-a="0.2" style="left:140px;top:110px;font-size:64px">네 가지 혜택을 디렉토리 한 권으로 묶습니다</div>
+    <div id="cards"></div>
+    <div class="ab" data-a="4.0" style="left:770px;top:270px;width:380px;height:280px;background:#151515;color:#f4f2ed;padding:30px;box-shadow:14px 14px 0 #0b3a8c">
+      <div style="font-size:22px;color:#8fb0ff;font-weight:700">2027 · 40th</div>
+      <div class="sf" style="font-size:40px;margin-top:20px;line-height:1.25">40주년 석사동문<br>비즈니스 디렉토리</div>
+    </div>
+    <div class="ab" data-w="5.0,7.8,1440" style="left:240px;top:700px;height:4px;background:#151515;width:0"></div>
+    <div id="dsteps"></div>
+    <div class="ab foot">제25대 석사동문회 · 2027 운영계획(안)</div>
+  </div>
+
+  <div class="sc" data-s="56" data-e="66">
+    <div class="ab sf" data-a="0.2" style="left:140px;top:110px;font-size:72px">40주년은 11월, 준비는 1월부터</div>
+    <div class="ab m" data-a="1.0" style="left:140px;top:300px;font-size:24px;font-weight:700">동문회</div>
+    <div class="ab m" data-a="1.0" style="left:140px;top:800px;font-size:24px;font-weight:700">학교</div>
+    <div class="ab" data-w="0.5,2.2,1640" style="left:140px;top:557px;height:6px;background:#c9c5bb;width:0"></div>
+    <div class="ab" data-w="7.4,9.2,1402" style="left:140px;top:557px;height:6px;background:#0b3a8c;width:0"></div>
+    <div id="tl"></div>
+    <div class="ab foot">제25대 석사동문회 · 2027 운영계획(안)</div>
+  </div>
+
+  <div class="sc dark" data-s="66" data-e="72">
+    <div class="ab" data-o="0.1,1.6" style="left:0;top:0;width:1920px;height:300px;background:linear-gradient(#3c372d,#151515)"></div>
+    <div id="tables"></div>
+    <div class="ab sf" data-a="0.8" style="left:140px;top:720px;font-size:84px">11월, 40주년 석사동문 홈커밍</div>
+    <div class="ab m" data-a="1.6" style="left:140px;top:850px;font-size:36px">역대 회장단·기수 대표 초청 · 디렉토리 발간 · 동문 CEO 토크</div>
+    <div class="ab tag">AI 컷 3 자리 · 홈커밍 만찬장</div>
+  </div>
+
+  <div class="sc" data-s="72" data-e="82">
+    <div class="ab sf" data-a="0.2" style="left:140px;top:110px;font-size:72px">연말 목표(안)</div>
+    <div class="ab m" data-a="0.5" style="left:700px;top:140px;font-size:30px">1월 임원회의에서 확정합니다</div>
+    <div id="goals"></div>
+    <div class="ab m" data-a="4.8" style="left:140px;top:900px;font-size:28px">성사는 당사자가 확인해 준 건만 셉니다.</div>
+    <div class="ab foot">제25대 석사동문회 · 2027 운영계획(안)</div>
+  </div>
+
+  <div class="sc" data-s="82" data-e="90">
+    <div class="ab k" data-a="0.2" style="left:140px;top:110px">1월 첫 임원회의</div>
+    <div class="ab sf" data-a="0.4" style="left:140px;top:160px;font-size:96px">오늘 정할 세 가지</div>
+    <div id="dec"></div>
+    <div class="ab m" data-a="4.4" style="left:140px;top:960px;font-size:24px">제25대 석사동문회 기획이사</div>
+  </div>
+</div>
+
+<div class="stage" id="V" hidden>
+  <div class="sc" data-s="0" data-e="8">
+    <div class="ab k" data-a="0.1" style="left:92px;top:130px;font-size:34px">2027 운영계획(안)</div>
+    <div class="ab sf" data-a="0.3" style="left:92px;top:200px;font-size:130px">동문 8,000명</div>
+    <div class="ab waffle" data-t="0.5,3.0" style="--c:40px;--g:5px;left:92px;top:420px"></div>
+    <div class="ab sf b" data-a="2.9" data-n="3.0,4.2,210" data-pre="회원 약 " data-suf="명" style="left:92px;top:1380px;font-size:110px">회원 약 210명</div>
+    <div class="ab sf" data-a="5.0" style="left:92px;top:1560px;font-size:64px;line-height:1.3">회비를 낼 이유가<br>약하다는 뜻입니다</div>
+  </div>
+  <div class="sc" data-s="8" data-e="15">
+    <div class="ab k" data-a="0.1" style="left:92px;top:400px;font-size:34px">25대의 기획 방향</div>
+    <div class="ab sf" data-a="0.3" data-fade="1.0,1.6,0.3" style="left:92px;top:470px;font-size:130px">모이는 곳</div>
+    <div class="ab" data-w="1.0,1.6,640" style="left:82px;top:555px;height:12px;background:#151515;width:0"></div>
+    <div class="ab sf b" data-a="1.9" style="left:92px;top:700px;font-size:130px;line-height:1.2">서로에게<br>기회를 주는 곳</div>
+    <div class="ab sf" data-a="3.6" style="left:92px;top:1180px;font-size:60px;line-height:1.35">연말 평가는<br>소개·성사 건수로</div>
+  </div>
+  <div class="sc" data-s="15" data-e="24">
+    <div class="ab sf" data-a="0.1" style="left:92px;top:180px;font-size:96px">연말 목표(안)</div>
+    <div id="vgoals"></div>
+  </div>
+  <div class="sc" data-s="24" data-e="30">
+    <div class="ab k" data-a="0.1" style="left:92px;top:330px;font-size:40px">1월 첫 임원회의에서</div>
+    <div class="ab sf" data-a="0.3" style="left:92px;top:400px;font-size:120px;line-height:1.2">세 가지를<br>결정합니다</div>
+    <div id="vdec"></div>
+  </div>
+</div>
+</div>
+<div class="bar">
+  <button id="play">재생</button>
+  <input id="scrub" type="range" min="0" max="90" step="0.01" value="0" aria-label="재생 위치">
+  <span id="time">0:00 / 1:30</span>
+</div>
+<ul class="scenes" id="jump" aria-label="장면 바로가기"></ul>
+<p class="note">스페이스바로 재생·정지, 좌우 화살표로 5초씩 이동합니다. 수치와 일정은 1월 임원회의 의결 전 안입니다.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const E=x=>1-Math.pow(1-x,3);
+const P=(t,a,b)=>t<=a?0:t>=b?1:E((t-a)/(b-a));
+const D={h:90,v:30};
+let fmt='h',t=0,playing=false,last=0,isRender=false;
+
+const html=(el,s)=>{el.innerHTML=s};
+const cellsHTML='<i></i>'.repeat(400);
+document.querySelectorAll('.waffle').forEach(w=>w.innerHTML=cellsHTML);
+
+html($('rules'),[['합류','학교가 사람을 모으는 날에 함께합니다','졸업·입학식, 석사과정 워크숍, 체육대회, 개원 기념일'],['고정','매 정기모임에 실리 순서 20~30분','Ask & Offer와 동문 기업 소개 2~3명'],['보고','분기마다 숫자로 보고합니다','소개·성사 건수, 신규 회원, 제휴처 수']].map(([k,a,b],i)=>{const x=140+i*560,s=1+i*3;return `<div class="ab rule" data-w="${s-.2},${s+.6},500" style="left:${x}px;top:290px;width:0"></div><div class="ab sf b" data-a="${s}" style="left:${x}px;top:320px;font-size:170px">${k}</div><div class="ab sf" data-a="${s+.3}" style="left:${x}px;top:560px;width:500px;font-size:40px;line-height:1.3">${a}</div><div class="ab m" data-a="${s+.6}" style="left:${x}px;top:700px;width:480px;font-size:28px;line-height:1.45">${b}</div>`}).join(''));
+
+html($('cards'),[['Ask &amp; Offer','정기모임 1:1 연결'],['동문 제휴 혜택','회원 전용 할인·우대'],['커리어 채널','채용 공고 우선 공유'],['40주년 스폰서십','디렉토리 광고·부스·무대 소개']].map(([a,b],i)=>`<div class="card" data-card="${i}" style="left:${140+i*420}px;top:290px;width:380px;height:220px;opacity:0"><b>${a}</b><span>${b}</span></div>`).join(''));
+
+html($('dsteps'),[['1.30','이취임식에서 등록 시작'],['9.10','등록 마감'],['10월','인쇄'],['11월','홈커밍에서 발간']].map(([d,l],i)=>{const x=240+i*480,s=5.2+i*.8;return `<div class="dot" data-a="${s}" style="left:${x}px;top:702px;width:28px;height:28px;margin:-14px 0 0 -14px;background:${i==3?'#0b3a8c':'#151515'}"></div><div class="ab sf ${i==3?'b':''}" data-a="${s+.1}" style="left:${x-14}px;top:740px;font-size:60px">${d}</div><div class="ab" data-a="${s+.25}" style="left:${x-14}px;top:830px;font-size:28px;color:#4d4a44">${l}</div>`}).join(''));
+
+const X=(m,d)=>140+(new Date(2027,m-1,d)-new Date(2027,0,1))/864e5/365*1640;
+const AY=[0,470,390,310],BY=[0,620,700,780];
+const ev=[[1,30,'1.30 이취임식',1,'l',0],[2,20,'2.20 졸업·입학식',1,'l',1],[3,20,'3.20 정기총회',2,'l',0],[5,16,'5.16 체육대회',1,'l',1],[6,26,'6.26 정기모임',1,'l',0],[8,21,'8.21 신입 환영의 밤',2,'l',0],[8,21,'8.21 후기 졸업식',1,'l',1],[11,9,'11.9 개원 40주년',2,'r',1],[11,13,'11월 40주년 홈커밍',1,'r',0],[12,4,'12.4 송년회·임시총회',3,'r',0]];
+html($('tl'),[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<div class="ab m" data-a="1.2" style="left:${X(m,1)}px;top:575px;font-size:18px">${m}월</div>`).join('')+ev.map(([m,d,l,tier,al,below],i)=>{const x=X(m,d),s=2.4+i*.45,big=m==11&&d==9,y=below?BY[tier]:AY[tier],top=below?568:y+34,h=below?y-568:560-(y+34);const col=below?(big?'#0b3a8c':'#fff'):'#151515';return `<div class="stem" data-a="${s}" style="left:${x-1}px;top:${top}px;height:${h}px"></div><div class="dot" data-a="${s}" style="left:${x}px;top:560px;background:${col};border:3px solid ${big?'#0b3a8c':'#151515'};${big?'width:34px;height:34px;margin:-17px 0 0 -17px':''}"></div><div class="ev ${big?'sf b':''}" data-a="${s+.1}" style="${al=='r'?`right:${1920-x-12}px;text-align:right`:`left:${x-12}px`};top:${y}px;${big?'font-size:36px':''}">${l}</div>`}).join(''));
+
+let tb='';for(let r=0;r<3;r++)for(let c=0;c<6-r%2;c++){const x=200+c*300+(r%2)*150,y=330+r*110,s=.2+(r*6+c)*.06;tb+=`<div class="ab" data-o="${s},${s+.8}" style="left:${x}px;top:${y}px;width:${220-r*10}px;height:${60-r*6}px;border-radius:50%;background:radial-gradient(#d8ccb0,#6d6450 60%,#2a2720);opacity:0"></div>`}
+html($('tables'),tb);
+
+const G=[['회원 수','현재 약 210명',300,'명',210],['동문 간 소개','현재 기록 없음',120,'건',0],['확인된 성사','현재 기록 없음',30,'건',0],['제휴 사업장','현재 0곳',40,'곳',0]];
+html($('goals'),G.map(([l,f,n,u,b],i)=>{const y=280+i*150,s=1+i*.7;return `<div class="ab sf" data-a="${s-.3}" style="left:140px;top:${y}px;font-size:44px">${l}</div><div class="ab m" data-a="${s-.2}" style="left:140px;top:${y+62}px;font-size:24px">${f}</div><div class="track" style="left:520px;top:${y+4}px;width:960px"></div>${b?`<div class="track" style="left:520px;top:${y+4}px;width:${960*b/n}px;background:#b9b4a9"></div>`:''}<div class="fill" data-w="${s},${s+1.6},${960*(n-b)/n}" style="left:${520+960*b/n}px;top:${y+4}px;width:0"></div><div class="ab sf b" data-a="${s}" data-n="${s},${s+1.6},${n}" data-suf="${u}" style="left:1520px;top:${y-14}px;font-size:76px">${n}${u}</div>`}).join(''));
+
+html($('dec'),[['기획 방향과 성과 지표','\'기회를 주는 동문회\' 방향, 회원·소개·성사·제휴 목표 승인'],['40주년 홈커밍','11월 개최 확정, TF 5~7명 구성'],['주요 일자','이취임식 1.30(토) 또는 2.11(목) · 임시총회 12.4(토) 또는 10월 말']].map(([a,b],i)=>{const y=380+i*180,s=1.2+i;return `<div class="ab rule" data-w="${s-.2},${s+.5},1640" style="left:140px;top:${y}px;width:0"></div><div class="ab sf" data-a="${s}" style="left:140px;top:${y+30}px;font-size:56px">${a}</div><div class="ab m" data-a="${s+.3}" style="left:140px;top:${y+110}px;font-size:32px">${b}</div>`}).join(''));
+
+html($('vgoals'),G.map(([l,f,n,u],i)=>{const y=380+i*360,s=.6+i*.8;return `<div class="ab rule" data-w="${s-.2},${s+.5},896" style="left:92px;top:${y}px;width:0"></div><div class="ab sf b" data-a="${s}" data-n="${s},${s+1.4},${n}" data-suf="${u}" style="left:92px;top:${y+20}px;font-size:160px">${n}${u}</div><div class="ab sf" data-a="${s+.2}" style="left:92px;top:${y+220}px;font-size:48px">${l}</div><div class="ab m" data-a="${s+.3}" style="left:560px;top:${y+228}px;font-size:32px">${f}</div>`}).join(''));
+
+html($('vdec'),['기획 방향과 성과 지표','40주년 11월 개최와 TF','이취임식·임시총회 일자'].map((a,i)=>{const y=880+i*240,s=1.2+i*.6;return `<div class="ab rule" data-w="${s-.2},${s+.5},896" style="left:92px;top:${y}px;width:0"></div><div class="ab sf" data-a="${s}" style="left:92px;top:${y+40}px;font-size:64px">${a}</div>`}).join(''));
+
+const stages={h:$('H'),v:$('V')};
+const scenes={};for(const k in stages)scenes[k]=[...stages[k].querySelectorAll('.sc')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,anim:[...el.querySelectorAll('[data-a],[data-o],[data-fade]')],nums:[...el.querySelectorAll('[data-n]')],ws:[...el.querySelectorAll('[data-w]')],waf:el.querySelector('.waffle'),cards:[...el.querySelectorAll('[data-card]')],ao:el.querySelector('#aocard')}));
+
+function draw(sc,lt){
+  for(const el of sc.anim){const d=el.dataset;let o=1,y=0;
+    if(d.a){const p=P(lt,+d.a,+d.a+.7);o=p;y=(1-p)*28}
+    if(d.o){const [a,b]=d.o.split(',').map(Number);o=P(lt,a,b)}
+    if(d.fade){const [a,b,to]=d.fade.split(',').map(Number);o*=1-(1-to)*P(lt,a,b)}
+    el.style.opacity=o;if(d.a&&!el.classList.contains('dot'))el.style.transform=y?`translateY(${y}px)`:'';
+  }
+  for(const el of sc.nums){const [a,b,n]=el.dataset.n.split(',').map(Number);el.textContent=(el.dataset.pre||'')+Math.round(n*P(lt,a,b)).toLocaleString('ko-KR')+(el.dataset.suf||'')}
+  for(const el of sc.ws){const [a,b,w]=el.dataset.w.split(',').map(Number);el.style.width=w*P(lt,a,b)+'px'}
+  if(sc.waf){const [g,f]=sc.waf.dataset.t.split(',').map(Number);const cs=sc.waf.children;
+    for(let i=0;i<400;i++){const r=Math.floor(i/20),c=cs[i];c.style.opacity=P(lt,g+r*.05,g+r*.05+.4);
+      const fi=f+i*.12,on=i<11&&lt>=fi;c.style.background=on?(i==10?'linear-gradient(90deg,#0b3a8c 50%,#dcd8ce 50%)':'#0b3a8c'):'#dcd8ce'}}
+  for(const el of sc.cards){const i=+el.dataset.card,a=P(lt,.6+i*.3,1.3+i*.3),c=P(lt,3.2,4.4),dx=(960-(140+i*420+190))*c;el.style.opacity=a*(1-c);el.style.transform=`translate(${dx}px,${(1-a)*28}px) scale(${1-.45*c})`}
+  if(sc.ao){const p=P(lt,.8,3.4);el2(sc.ao,p)}
+}
+function el2(el,p){el.style.transform=`translateX(${600*p}px) rotate(${-4+6*p}deg)`}
+
+function seek(nt){t=Math.max(0,Math.min(D[fmt],nt));
+  for(const sc of scenes[fmt]){const vis=t>=sc.s&&(t<sc.e||sc.e===D[fmt]);let o=1;
+    if(sc.s>0)o=Math.min(o,P(t,sc.s,sc.s+.35));if(sc.e<D[fmt])o=Math.min(o,1-P(t,sc.e-.35,sc.e));
+    const show=vis||(t>=sc.e-.35&&t<sc.e);sc.el.style.visibility=vis?'visible':'hidden';sc.el.style.opacity=vis?o:0;if(vis)draw(sc,t-sc.s)}
+  $('scrub').value=t;const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');$('time').textContent=f(t)+' / '+f(D[fmt]);
+}
+function fit(){const st=stages[fmt],W=fmt=='h'?1920:1080,H=fmt=='h'?1080:1920,v=$('view');
+  let w;if(isRender){w=W}else{const avail=v.parentElement.clientWidth;w=fmt=='h'?avail:Math.min(avail,Math.round(Math.min(window.innerHeight*.78,avail*16/9)*9/16))}
+  const s=w/W;v.style.width=w+'px';v.style.height=Math.round(H*s)+'px';st.style.transform=`scale(${s})`}
+function setFmt(f){fmt=f;stages.h.hidden=f!='h';stages.v.hidden=f!='v';$('fh').setAttribute('aria-pressed',f=='h');$('fv').setAttribute('aria-pressed',f=='v');$('scrub').max=D[f];
+  $('jump').innerHTML=scenes[f].map((s,i)=>`<li><button data-t="${s.s}">${i+1}장 ${s.s}초</button></li>`).join('');pause();fit();seek(0)}
+function tick(now){if(!playing)return;t+=(now-last)/1000;last=now;if(t>=D[fmt]){t=D[fmt];seek(t);pause();return}seek(t);requestAnimationFrame(tick)}
+function play(){if(t>=D[fmt])t=0;playing=true;last=performance.now();$('play').textContent='정지';requestAnimationFrame(tick)}
+function pause(){playing=false;$('play').textContent='재생'}
+$('play').onclick=()=>playing?pause():play();
+$('scrub').oninput=e=>{pause();seek(+e.target.value)};
+$('fh').onclick=()=>{location.hash='h'};$('fv').onclick=()=>{location.hash='v'};
+$('jump').onclick=e=>{const b=e.target.closest('button');if(b){pause();seek(+b.dataset.t+.01)}};
+window.addEventListener('hashchange',()=>setFmt(location.hash=='#v'?'v':'h'));
+window.addEventListener('resize',fit);
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.key==' ')e.preventDefault();if(e.key==' '){e.preventDefault();playing?pause():play()}else if(e.key=='ArrowRight'&&e.target.tagName!='INPUT'){pause();seek(t+5)}else if(e.key=='ArrowLeft'&&e.target.tagName!='INPUT'){pause();seek(t-5)}});
+window.motion={seek,setFmt,render(){isRender=true;document.body.classList.add('render');fit()},duration:()=>D[fmt]};
+setFmt(location.hash=='#v'?'v':'h');
+}
+</script>
+</body>
+</html>
